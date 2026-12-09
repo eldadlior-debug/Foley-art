@@ -3,18 +3,18 @@ self.OFFLINE_FONTS_CSS = "https://fonts.googleapis.com/css2?family=Cinzel:wght@4
 self.OFFLINE_ASSETS = [
 [
 "index.html",
-"9ac1c415ad",
+"0b628c815e",
 31671
 ],
 [
 "style.css",
-"a39b8f214e",
-59001
+"baaa9f5e5e",
+66302
 ],
 [
 "script.js",
-"74c9018ef9",
-95706
+"1462eb5330",
+96058
 ],
 [
 "manifest.webmanifest",
