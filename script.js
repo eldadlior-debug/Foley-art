@@ -1938,6 +1938,11 @@ buildNav();
    ===================================================================== */
 (() => {
   if (!("serviceWorker" in navigator) || !window.caches || location.protocol === "file:") return;
+  // Phones (short screen side under 600px; every iPad is 744px or more) and
+  // data-saver mode skip the ~100MB offline download, so a visitor on mobile
+  // data only loads the videos they actually play.
+  const isPhone = Math.min(screen.width, screen.height) < 600;
+  if (isPhone || (navigator.connection && navigator.connection.saveData)) return;
   const CACHE = "foley-offline", FONT_CACHE = "foley-fonts";
   // short version id of this page code (from index.html), to tell versions apart
   const BUILD = ((document.querySelector('script[src*="script.js"]') || {}).src || "").split("v=")[1]?.slice(0, 4) || "dev";

@@ -975,3 +975,135 @@ body:has(.monitor.is-fs) .side-nav { display: none; }
 .offline-pill.is-done { color: var(--gold); border-color: var(--gold-dim); }
 .offline-pill.is-error { color: #ff8a7a; }
 .offline-pill[hidden] { display: none; }
+
+/* =====================================================================
+   PHONES — portrait (≤ 600px wide) and landscape (≤ 500px tall).
+   iPads never match these (their short side is 744px or more), so the
+   desktop / iPad look is untouched.
+   ===================================================================== */
+@media (max-width: 600px), (max-height: 500px) and (orientation: landscape) {
+  /* Bottom bar: big prev / next buttons and the current slide's name only
+     (all 10 numbered dots don't fit on a phone) */
+  .navbar {
+    height: calc(var(--nav-h) + env(safe-area-inset-bottom));
+    padding: 0 max(12px, env(safe-area-inset-right)) env(safe-area-inset-bottom) max(12px, env(safe-area-inset-left));
+    justify-content: space-between; gap: 10px;
+    background: linear-gradient(to top, rgba(10,10,12,.97) 60%, rgba(10,10,12,0));
+  }
+  body.on-hero .navbar { opacity: 1; }
+  .nav-arrow { width: 48px; height: 48px; flex: none; color: var(--gold); border-color: rgba(229,169,60,.35); }
+  .nav-arrow svg { width: 22px; height: 22px; }
+  .nav-dots { flex: 1; min-width: 0; justify-content: center; }
+  .nav-dot:not(.is-active) { display: none; }
+  .nav-dot.is-active { max-width: 100%; min-height: 40px; font-size: 15px; }
+  .nav-dot.is-active .lbl { display: inline; max-width: none; overflow: hidden; text-overflow: ellipsis; }
+  /* The big floating side arrows cover the content on a small screen;
+     the bottom buttons and swiping do the same job */
+  .side-nav { display: none; }
+  .studio-bar { padding: env(safe-area-inset-top) max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left)); height: calc(var(--bar-h) + env(safe-area-inset-top)); }
+
+  /* Slides scroll vertically and clear the top and bottom bars */
+  .slide {
+    padding: calc(var(--bar-h) + env(safe-area-inset-top) + 8px) max(14px, env(safe-area-inset-right)) calc(var(--nav-h) + env(safe-area-inset-bottom) + 20px) max(14px, env(safe-area-inset-left));
+    overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
+    align-items: flex-start;
+  }
+  .slide-hero { padding: 0 20px; align-items: center; }
+  .slide-inner { gap: 18px; }
+  .slide-title { font-size: clamp(26px, 8vw, 40px); }
+  .eyebrow { font-size: 10px; letter-spacing: .3em; }
+  .hint { display: none; }   /* keyboard hints mean nothing on a phone */
+
+  /* Opening slide */
+  .hero-lead { font-size: clamp(38px, 12vw, 60px); }
+  .hero-kicker { margin-bottom: 26px; }
+  .hero-host { font-size: 24px; margin-bottom: 34px; }
+
+  /* Bigger touch targets in the video players; phones set volume with
+     their own buttons, so the volume slider is dropped */
+  .pc-btn { width: 44px; height: 44px; }
+  .pc-volume { display: none; }
+  .player-controls { gap: 8px; padding: 8px 10px; }
+  .pc-time { font-size: 12px; min-width: 40px; }
+  .pc-progress { height: 8px; }
+  .theater-bigplay { width: 76px; height: 76px; }
+  .theater-bigplay svg { width: 30px; height: 30px; }
+  .theater { width: 100%; }
+
+  /* Full-screen video slides keep the video centred */
+  .slide-scene { padding: calc(var(--bar-h) + env(safe-area-inset-top)) 0 calc(var(--nav-h) + env(safe-area-inset-bottom)); overflow: hidden; }
+
+  /* Guess cards: two per row, the fifth one centred */
+  .card-grid, .card-grid.cards-5 { grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .card-grid .flip-card, .card-grid.cards-5 .flip-card { grid-column: span 2; }
+  .card-grid.cards-5 .flip-card:nth-child(4) { grid-column: auto / span 2; }
+  .card-grid.cards-5 .flip-card:nth-child(5) { grid-column: 2 / span 2; }
+  .card-grid.cards-5 .flip-card { height: clamp(200px, 30vh, 260px); }
+  .flip-title { font-size: 15px; }
+  .flip-caption { padding: 10px; font-size: 14px; }
+  .flip-hint { font-size: 12px; color: var(--text-dim); }
+  .guess-tip { font-size: 16px; }
+
+  /* Opened card: scene above, Foley below, scrollable, big close button */
+  .app-view { --slide-w: calc(100vw - 28px); }
+  .app-content { justify-content: flex-start; overflow-y: auto; padding-top: max(14px, env(safe-area-inset-top)); }
+  .app-close { width: 48px; height: 48px; }
+  .app-track { padding-block: 10px 20px; gap: 14px; }
+  .app-panes { flex-direction: column; width: 100%; gap: 14px; }
+  .pane-scene, .pane-answer { flex: none; width: 100%; }
+  .pane-answer { width: min(100%, 300px); align-self: center; }
+
+  /* Studio pages: everything stacks; panels grow to their content */
+  .slide-studio { align-items: flex-start; }
+  .studio { gap: 10px; }
+  .deck-controls { grid-template-columns: 1fr; flex: none; }
+  .panel { overflow: visible; padding: 12px; }
+  .panel-head { flex-wrap: wrap; gap: 8px; }
+  .panel-head .en { display: none; }
+  .mixer { flex-wrap: wrap; gap: 8px; width: 100%; }
+  .mix-ch { flex: 1 1 140px; min-width: 0; padding: 4px 10px 4px 4px; }
+  .mix-vol { flex: 1; width: auto; min-width: 0; }
+  .mix-mute { width: 40px; height: 40px; }
+  .mix-mute svg { width: 20px; height: 20px; }
+  .mix-add { width: 32px; height: 32px; font-size: 20px; }
+  .track-row { padding: 10px 12px; min-height: 48px; }
+  .timeline-head .pc-btn { width: 44px; height: 44px; }
+  .timeline-head .pc-btn svg { width: 20px; height: 20px; }
+  .timecode { font-size: 14px; margin-left: 4px; }
+  .timecode .tc-sep { margin: 0 4px; }
+  .monitor-actions .pc-btn { width: 40px; height: 40px; }
+  .subs-tabs { flex: 1; }
+  .subs-tab { flex: 1; justify-content: center; padding: 9px 8px; }
+  .subs-input-wrap textarea { font-size: 16px; }   /* 16px stops iOS zooming in */
+  .cue-editor input[type="text"], .cue-item input[type="text"] { font-size: 16px; }
+  .cue-icon { width: 36px; height: 36px; }
+  .cue-list { max-height: 220px; }
+  .panel-note { font-size: 13px; color: var(--text-dim); }
+
+  /* Offline note sits above the bottom bar instead of over it */
+  .offline-pill { left: 50%; transform: translateX(-50%); bottom: calc(var(--nav-h) + env(safe-area-inset-bottom) + 8px); max-width: calc(100vw - 24px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  /* Clear focus ring for keyboard / switch-control users */
+  button:focus-visible, [role="slider"]:focus-visible, input:focus-visible, textarea:focus-visible, label:focus-within {
+    outline: 2px solid var(--gold-soft); outline-offset: 2px;
+  }
+}
+
+/* Landscape phone: very little height, so the studio monitor and the
+   opened card get the room they need */
+@media (max-height: 500px) and (orientation: landscape) {
+  :root { --bar-h: 34px; --nav-h: 58px; }
+  .slide-hero .hero-kicker, .slide-hero .hero-line { display: none; }
+  .hero-lead { font-size: clamp(30px, 9vh, 46px); }
+  .hero-host { font-size: 20px; margin: 10px 0 18px; }
+  .console { grid-template-columns: repeat(3, 1fr); }
+  .channel { flex-direction: column; text-align: center; }
+  .card-grid, .card-grid.cards-5 { grid-template-columns: repeat(6, 1fr); }
+  .card-grid.cards-5 .flip-card:nth-child(4) { grid-column: 2 / span 2; }
+  .card-grid.cards-5 .flip-card:nth-child(5) { grid-column: auto / span 2; }
+  .card-grid.cards-5 .flip-card { height: 220px; }
+  .monitor-screen { aspect-ratio: auto; height: calc(100vh - var(--bar-h) - var(--nav-h) - 70px); }
+  .app-panes { flex-direction: row; }
+  .pane-scene { flex: 1.952 1 0; width: auto; }
+  .pane-answer { flex: .896 1 0; width: auto; align-self: flex-start; }
+}
